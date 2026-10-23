@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 02 — Variáveis e tipos de dados | logica.js</title>
+  <meta name="description" content="Aprenda o que são variáveis, como usar let e const, e quais são os tipos de dados básicos do JavaScript.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/componentes.css">
+  <link rel="stylesheet" href="../../assets/css/modulo.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+      <a href="../../index.html" class="header__marca" style="color: inherit; text-decoration:none;">logica.js</a>
+      <nav class="header__nav">
+        <div class="dropdown">
+          <button class="dropdown__gatilho" aria-haspopup="true" aria-expanded="false">
+            Módulos <span class="dropdown__seta">▾</span>
+          </button>
+          <div class="dropdown__menu" role="menu"></div>
+        </div>
+        <button id="botao-tema" class="toggle-tema">● modo escuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="trilha">
+      <a href="../../index.html">curso</a> / módulo 02
+    </p>
+
+    <div class="modulo-cabecalho">
+      <p class="modulo-cabecalho__eyebrow">Módulo 02</p>
+      <h1>Variáveis e tipos de dados</h1>
+    </div>
+
+    <div class="modulo-layout">
+
+      <!-- COLUNA DA ESQUERDA: teoria -->
+      <div class="modulo-texto">
+
+        <h2>Variável é uma caixa com etiqueta</h2>
+        <p>
+          Um programa precisa lembrar de informações: o nome de quem
+          está usando, uma pontuação, se o usuário está logado. Uma
+          <strong>variável</strong> é um espaço na memória do computador
+          com um <strong>nome</strong> (a etiqueta) que guarda um
+          <strong>valor</strong> (o conteúdo da caixa).
+        </p>
+
+        <h2>let e const</h2>
+        <p>Em JavaScript moderno, criamos variáveis de duas formas:</p>
+        <ul>
+          <li><code>const</code>: o valor <strong>não pode ser trocado</strong> depois. Use quando a informação não muda.</li>
+          <li><code>let</code>: o valor <strong>pode ser trocado</strong>. Use quando a informação muda ao longo do programa.</li>
+        </ul>
+        <p>
+          Uma boa prática: comece sempre com <code>const</code> e só
+          mude para <code>let</code> se perceber que precisa alterar o valor.
+        </p>
+
+        <h2>Tipos de dados</h2>
+        <p>Todo valor tem um <strong>tipo</strong>, que define o que se pode fazer com ele:</p>
+        <ul>
+          <li><code>string</code>: texto, sempre entre aspas ("Ana")</li>
+          <li><code>number</code>: números, inteiros ou decimais (25, 3.14)</li>
+          <li><code>boolean</code>: só <code>true</code> (verdadeiro) ou <code>false</code> (falso)</li>
+          <li><code>undefined</code>: variável criada, mas sem valor ainda</li>
+        </ul>
+        <p>
+          Para descobrir o tipo de qualquer valor, usamos
+          <code>typeof</code>.
+        </p>
+
+        <h2>A pegadinha clássica</h2>
+        <p>
+          Tudo que uma pessoa digita num campo chega ao programa como
+          <strong>texto</strong>, mesmo que pareça um número. Por isso
+          <code>"5" + 3</code> dá <code>"53"</code> (junta textos) e
+          não <code>8</code>. Teste isso no laboratório ao lado: digite
+          <code>5</code> e veja a diferença entre juntar e somar.
+        </p>
+
+      </div>
+
+      <!-- COLUNA DA DIREITA: código + laboratório -->
+      <div class="modulo-codigo">
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>exemplo.js</span>
+            <button id="botao-executar" class="botao botao--primario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">▶ Executar</button>
+          </div>
+          <pre><code><span class="tok-comentario">// const: o valor não muda</span>
+<span class="tok-chave">const</span> nome = <span class="tok-string">"Ana"</span>;
+
+<span class="tok-comentario">// let: o valor pode mudar depois</span>
+<span class="tok-chave">let</span> pontos = 10;
+pontos = pontos + 5;
+
+<span class="tok-chave">const</span> estudando = <span class="tok-chave">true</span>;
+<span class="tok-chave">let</span> nota; <span class="tok-comentario">// sem valor ainda</span>
+
+console.log(<span class="tok-chave">typeof</span> nome);      <span class="tok-comentario">// string</span>
+console.log(<span class="tok-chave">typeof</span> pontos);    <span class="tok-comentario">// number</span>
+console.log(<span class="tok-chave">typeof</span> estudando); <span class="tok-comentario">// boolean</span>
+console.log(<span class="tok-chave">typeof</span> nota);      <span class="tok-comentario">// undefined</span></code></pre>
+        </div>
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>laboratório: digite um valor</span>
+          </div>
+          <div class="laboratorio">
+            <input id="campo-valor" class="campo" type="text" placeholder='ex: 5, true, Ana' aria-label="Valor para testar">
+            <button id="botao-testar" class="botao botao--secundario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Testar</button>
+          </div>
+          <div id="console-saida" class="bloco-console" style="border:none; border-radius:0;">
+            <p class="bloco-console__linha" style="opacity:0.5;">clique em "Executar" ou digite um valor e clique em "Testar"</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="modulo-conclusao" style="padding: var(--espaco-2) 0;">
+      <button id="botao-concluir" data-modulo="modulo-02-variaveis" class="botao botao--secundario">Marcar como concluído</button>
+    </div>
+
+    <div class="modulo-rodape-nav">
+      <a href="../modulo-01-intro/index.html" class="botao botao--secundario">← Anterior: Lógica de programação</a>
+      <span class="botao botao--secundario" style="opacity:0.5; cursor:default;">Próximo módulo (em breve) →</span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 1rem; width:100%;">
+      <span>Criado por Gustavo de Oliveira</span>
+      <div class="footer__links">
+        <a href="https://github.com/gustavodeoliveiradev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/lgustavodeoliveira/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:gustavodeoliveira.dev@gmail.com">E-mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/tema.js"></script>
+  <script src="../../assets/js/progresso.js"></script>
+  <script src="../../assets/js/navegacao.js"></script>
+  <script src="../../assets/js/concluir-modulo.js"></script>
+  <script src="modulo-02.js"></script>
+</body>
+</html>

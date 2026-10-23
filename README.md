@@ -14,7 +14,11 @@ curso-logica-js/
 │   │   ├── layout.css      → estrutura das seções (header, hero, grid, footer)
 │   │   └── componentes.css → peças reutilizáveis (cards, botões, terminal)
 │   └── js/
-│       └── tema.js         → alternância entre tema claro e escuro
+│       ├── tema.js             → alternância entre tema claro e escuro
+│       ├── navegacao.js        → dropdown de módulos
+│       ├── progresso.js        → salvar/ler progresso (localStorage)
+│       ├── progresso-ui.js     → barra de progresso na landing page
+│       └── concluir-modulo.js  → botão "marcar como concluído" (todos os módulos)
 ```
 
 ## Status
@@ -23,9 +27,19 @@ curso-logica-js/
 - [x] Etapa 2 — Layout base / navegação entre módulos (menu dropdown)
 - [x] Etapa 3 — Primeiro módulo de conteúdo (Módulo 01, com exemplo interativo)
 - [x] Etapa 4 — Sistema de progresso do aluno (localStorage, barra de progresso, selo nos cards e no dropdown)
-- [ ] Etapa 5 — Módulos adicionais
+- [ ] Etapa 5 — Módulos adicionais (em andamento)
+  - [x] Módulo 02 — Variáveis e tipos de dados
+  - [ ] Módulo 03 — Condicionais
+  - [ ] Módulo 04 — Loops
+  - [ ] Módulo 05 — Funções
+  - [ ] Módulo 06 — Arrays e objetos
 - [ ] Etapa 4 — Sistema de progresso do aluno
-- [ ] Etapa 5 — Módulos adicionais
+- [ ] Etapa 5 — Módulos adicionais (em andamento)
+  - [x] Módulo 02 — Variáveis e tipos de dados
+  - [ ] Módulo 03 — Condicionais
+  - [ ] Módulo 04 — Loops
+  - [ ] Módulo 05 — Funções
+  - [ ] Módulo 06 — Arrays e objetos
 - [ ] Etapa 6 — Responsividade final e deploy
 
 ## Autor
