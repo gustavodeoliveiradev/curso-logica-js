@@ -20,7 +20,7 @@
 const modulosDoCurso = [
   { slug: 'modulo-01-intro',      titulo: 'O que é lógica de programação', disponivel: true  },
   { slug: 'modulo-02-variaveis',  titulo: 'Variáveis e tipos de dados',     disponivel: true  },
-  { slug: 'modulo-03-condicionais', titulo: 'Condicionais',                 disponivel: false },
+  { slug: 'modulo-03-condicionais', titulo: 'Condicionais',                 disponivel: true  },
   { slug: 'modulo-04-loops',      titulo: 'Loops e repetição',              disponivel: false },
   { slug: 'modulo-05-funcoes',    titulo: 'Funções',                        disponivel: false },
   { slug: 'modulo-06-arrays',     titulo: 'Arrays e objetos',               disponivel: false },

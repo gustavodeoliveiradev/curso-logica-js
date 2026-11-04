@@ -9,22 +9,9 @@
 const botaoExecutar = document.getElementById('botao-executar');
 const botaoTestar = document.getElementById('botao-testar');
 const campoValor = document.getElementById('campo-valor');
-const consoleSaida = document.getElementById('console-saida');
 
-// Função auxiliar: escreve uma linha no console simulado.
-// Criar uma função pra isso evita repetir as mesmas 4 linhas
-// (criar o <p>, dar a classe, colocar o texto, adicionar na tela)
-// toda vez que precisamos mostrar algo.
-function escreverNoConsole(texto) {
-  const linha = document.createElement('p');
-  linha.className = 'bloco-console__linha';
-  linha.textContent = texto;
-  consoleSaida.appendChild(linha);
-}
-
-function limparConsole() {
-  consoleSaida.innerHTML = '';
-}
+// escreverNoConsole() e limparConsole() vêm do console-simulado.js,
+// carregado antes deste arquivo no HTML.
 
 // -------------------------------------------------------------
 // 1) BOTÃO EXECUTAR

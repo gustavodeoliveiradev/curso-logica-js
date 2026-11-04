@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 03 — Condicionais | logica.js</title>
+  <meta name="description" content="Aprenda a fazer o código tomar decisões com if, else if, else e operadores lógicos em JavaScript.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/componentes.css">
+  <link rel="stylesheet" href="../../assets/css/modulo.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+      <a href="../../index.html" class="header__marca" style="color: inherit; text-decoration:none;">logica.js</a>
+      <nav class="header__nav">
+        <div class="dropdown">
+          <button class="dropdown__gatilho" aria-haspopup="true" aria-expanded="false">
+            Módulos <span class="dropdown__seta">▾</span>
+          </button>
+          <div class="dropdown__menu" role="menu"></div>
+        </div>
+        <button id="botao-tema" class="toggle-tema">● modo escuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="trilha">
+      <a href="../../index.html">curso</a> / módulo 03
+    </p>
+
+    <div class="modulo-cabecalho">
+      <p class="modulo-cabecalho__eyebrow">Módulo 03</p>
+      <h1>Condicionais</h1>
+    </div>
+
+    <div class="modulo-layout">
+
+      <!-- COLUNA DA ESQUERDA: teoria -->
+      <div class="modulo-texto">
+
+        <h2>Código que toma decisões</h2>
+        <p>
+          Até agora, nosso código rodava sempre do mesmo jeito, de cima
+          pra baixo. Mas programas de verdade precisam <strong>escolher
+          caminhos</strong>: se a senha está certa, entra; se não, mostra
+          erro. Isso se faz com <strong>condicionais</strong>.
+        </p>
+
+        <h2>Comparações</h2>
+        <p>
+          Toda decisão começa com uma pergunta que tem resposta
+          <code>true</code> ou <code>false</code> (lembra do boolean do
+          módulo anterior?). Para perguntar, usamos operadores de comparação:
+        </p>
+        <ul>
+          <li><code>===</code> igual a</li>
+          <li><code>!==</code> diferente de</li>
+          <li><code>&gt;</code> maior que, <code>&lt;</code> menor que</li>
+          <li><code>&gt;=</code> maior ou igual, <code>&lt;=</code> menor ou igual</li>
+        </ul>
+        <p>
+          <strong>Cuidado:</strong> um sinal só (<code>=</code>) <em>guarda</em>
+          um valor numa variável. Três sinais (<code>===</code>) <em>comparam</em>.
+          Confundir os dois é um dos erros mais comuns de quem está começando.
+        </p>
+
+        <h2>if, else if e else</h2>
+        <p>
+          O <code>if</code> executa um bloco de código só se a condição for
+          verdadeira. O <code>else if</code> testa outra condição caso a
+          anterior tenha falhado. O <code>else</code> é o "senão": roda
+          quando nenhuma das anteriores serviu.
+        </p>
+        <p>
+          <strong>A ordem importa:</strong> o JavaScript testa de cima pra
+          baixo e para na <em>primeira</em> condição verdadeira. Por isso, no
+          exemplo ao lado, testamos <code>nota &gt;= 7</code> antes de
+          <code>nota &gt;= 5</code>. Se invertêssemos, uma nota 9 cairia na
+          faixa de recuperação!
+        </p>
+
+        <h2>Operadores lógicos</h2>
+        <p>Combinam várias condições em uma só:</p>
+        <ul>
+          <li><code>&amp;&amp;</code> (E): só é verdadeiro se <strong>as duas</strong> forem verdadeiras</li>
+          <li><code>||</code> (OU): é verdadeiro se <strong>pelo menos uma</strong> for verdadeira</li>
+          <li><code>!</code> (NÃO): inverte o resultado (true vira false)</li>
+        </ul>
+        <p>
+          No laboratório, o programa usa <code>||</code> para recusar notas
+          menores que 0 <em>ou</em> maiores que 10. Digite <code>15</code>
+          e veja o que acontece.
+        </p>
+
+      </div>
+
+      <!-- COLUNA DA DIREITA: código + laboratório -->
+      <div class="modulo-codigo">
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>exemplo.js</span>
+            <button id="botao-executar" class="botao botao--primario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">▶ Executar</button>
+          </div>
+          <pre><code><span class="tok-chave">function</span> classificarNota(nota) {
+  <span class="tok-chave">if</span> (nota &gt;= 7) {
+    <span class="tok-chave">return</span> <span class="tok-string">"Aprovado"</span>;
+  } <span class="tok-chave">else if</span> (nota &gt;= 5) {
+    <span class="tok-chave">return</span> <span class="tok-string">"Recuperação"</span>;
+  } <span class="tok-chave">else</span> {
+    <span class="tok-chave">return</span> <span class="tok-string">"Reprovado"</span>;
+  }
+}
+
+<span class="tok-comentario">// Testando com algumas notas</span>
+console.log(classificarNota(9));
+console.log(classificarNota(6));
+console.log(classificarNota(3));</code></pre>
+        </div>
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>laboratório: digite uma nota de 0 a 10</span>
+          </div>
+          <div class="laboratorio">
+            <input id="campo-nota" class="campo" type="text" inputmode="decimal" placeholder="ex: 7.5" aria-label="Nota para classificar">
+            <button id="botao-testar" class="botao botao--secundario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Testar</button>
+          </div>
+          <div id="console-saida" class="bloco-console" style="border:none; border-radius:0;">
+            <p class="bloco-console__linha" style="opacity:0.5;">clique em "Executar" ou digite uma nota e clique em "Testar"</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="modulo-conclusao" style="padding: var(--espaco-2) 0;">
+      <button id="botao-concluir" data-modulo="modulo-03-condicionais" class="botao botao--secundario">Marcar como concluído</button>
+    </div>
+
+    <div class="modulo-rodape-nav">
+      <a href="../modulo-02-variaveis/index.html" class="botao botao--secundario">← Anterior: Variáveis e tipos</a>
+      <span class="botao botao--secundario" style="opacity:0.5; cursor:default;">Próximo módulo (em breve) →</span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 1rem; width:100%;">
+      <span>Criado por Gustavo de Oliveira</span>
+      <div class="footer__links">
+        <a href="https://github.com/gustavodeoliveiradev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/lgustavodeoliveira/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:gustavodeoliveira.dev@gmail.com">E-mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/tema.js"></script>
+  <script src="../../assets/js/progresso.js"></script>
+  <script src="../../assets/js/navegacao.js"></script>
+  <script src="../../assets/js/concluir-modulo.js"></script>
+  <script src="../../assets/js/console-simulado.js"></script>
+  <script src="modulo-03.js"></script>
+</body>
+</html>
