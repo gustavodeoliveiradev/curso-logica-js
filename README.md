@@ -31,14 +31,14 @@ curso-logica-js/
 - [ ] Etapa 5 — Módulos adicionais (em andamento)
   - [x] Módulo 02 — Variáveis e tipos de dados
   - [x] Módulo 03 — Condicionais
-  - [ ] Módulo 04 — Loops
+  - [x] Módulo 04 — Loops
   - [ ] Módulo 05 — Funções
   - [ ] Módulo 06 — Arrays e objetos
 - [ ] Etapa 4 — Sistema de progresso do aluno
 - [ ] Etapa 5 — Módulos adicionais (em andamento)
   - [x] Módulo 02 — Variáveis e tipos de dados
   - [x] Módulo 03 — Condicionais
-  - [ ] Módulo 04 — Loops
+  - [x] Módulo 04 — Loops
   - [ ] Módulo 05 — Funções
   - [ ] Módulo 06 — Arrays e objetos
 - [ ] Etapa 6 — Responsividade final e deploy

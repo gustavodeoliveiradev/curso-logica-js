@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 04 — Loops e repetição | logica.js</title>
+  <meta name="description" content="Aprenda a automatizar tarefas repetitivas com os loops for e while em JavaScript.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/componentes.css">
+  <link rel="stylesheet" href="../../assets/css/modulo.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+      <a href="../../index.html" class="header__marca" style="color: inherit; text-decoration:none;">logica.js</a>
+      <nav class="header__nav">
+        <div class="dropdown">
+          <button class="dropdown__gatilho" aria-haspopup="true" aria-expanded="false">
+            Módulos <span class="dropdown__seta">▾</span>
+          </button>
+          <div class="dropdown__menu" role="menu"></div>
+        </div>
+        <button id="botao-tema" class="toggle-tema">● modo escuro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <p class="trilha">
+      <a href="../../index.html">curso</a> / módulo 04
+    </p>
+
+    <div class="modulo-cabecalho">
+      <p class="modulo-cabecalho__eyebrow">Módulo 04</p>
+      <h1>Loops e repetição</h1>
+    </div>
+
+    <div class="modulo-layout">
+
+      <!-- COLUNA DA ESQUERDA: teoria -->
+      <div class="modulo-texto">
+
+        <h2>Computadores não se cansam</h2>
+        <p>
+          Imagine escrever <code>console.log</code> mil vezes na mão. Ninguém
+          merece. Um <strong>loop</strong> (laço de repetição) manda o
+          computador executar o mesmo bloco de código várias vezes, e
+          essa é uma das tarefas em que ele é imbatível.
+        </p>
+
+        <h2>O loop for</h2>
+        <p>
+          Use o <code>for</code> quando você <strong>sabe quantas vezes</strong>
+          quer repetir. Ele tem três partes dentro dos parênteses,
+          separadas por <code>;</code>:
+        </p>
+        <ul>
+          <li><strong>Início</strong>: <code>let i = 1</code> cria um contador que começa em 1</li>
+          <li><strong>Condição</strong>: <code>i &lt;= 5</code> o loop continua enquanto isso for <code>true</code></li>
+          <li><strong>Passo</strong>: <code>i++</code> soma 1 ao contador a cada volta</li>
+        </ul>
+        <p>
+          A cada volta, o JavaScript checa a condição. Se for verdadeira,
+          executa o bloco e aplica o passo. Quando a condição vira
+          falsa, o loop termina.
+        </p>
+
+        <h2>O loop while</h2>
+        <p>
+          Use o <code>while</code> quando <strong>não sabe de antemão</strong>
+          quantas voltas serão necessárias, e só sabe a condição de parada.
+          Ele repete <em>enquanto</em> a condição for verdadeira.
+        </p>
+        <p>
+          No exemplo ao lado, a variável <code>soma</code> funciona como
+          um <strong>acumulador</strong>: ela começa em 0 e vai guardando o
+          total a cada volta. Esse padrão aparece o tempo todo em programação.
+        </p>
+
+        <h2>Cuidado com o loop infinito</h2>
+        <p>
+          Se a condição <strong>nunca</strong> ficar falsa, o loop nunca
+          termina e trava o programa. No <code>while</code> do exemplo, se
+          esquecêssemos o <code>n++</code>, o <code>n</code> ficaria em 1
+          para sempre, e <code>n &lt;= 5</code> seria sempre verdadeiro.
+          Sempre pergunte: "o que faz esta condição ficar falsa um dia?"
+        </p>
+
+        <h2>Testando na prática</h2>
+        <p>
+          No laboratório, digite um número inteiro e veja a tabuada dele.
+          Um único <code>for</code> faz as 10 multiplicações.
+        </p>
+
+      </div>
+
+      <!-- COLUNA DA DIREITA: código + laboratório -->
+      <div class="modulo-codigo">
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>exemplo.js</span>
+            <button id="botao-executar" class="botao botao--primario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">▶ Executar</button>
+          </div>
+          <pre><code><span class="tok-comentario">// for: repete um número conhecido de vezes</span>
+<span class="tok-chave">for</span> (<span class="tok-chave">let</span> i = 1; i &lt;= 5; i++) {
+  console.log(<span class="tok-string">"Contagem: "</span> + i);
+}
+
+<span class="tok-comentario">// while: repete enquanto a condição for verdadeira</span>
+<span class="tok-chave">let</span> soma = 0;
+<span class="tok-chave">let</span> n = 1;
+
+<span class="tok-chave">while</span> (n &lt;= 5) {
+  soma = soma + n;
+  n++;
+}
+
+console.log(<span class="tok-string">"Soma de 1 a 5: "</span> + soma);</code></pre>
+        </div>
+
+        <div class="bloco-codigo">
+          <div class="bloco-codigo__barra">
+            <span>laboratório: tabuada de qual número?</span>
+          </div>
+          <div class="laboratorio">
+            <input id="campo-numero" class="campo" type="text" inputmode="numeric" placeholder="ex: 7" aria-label="Número para a tabuada">
+            <button id="botao-testar" class="botao botao--secundario" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Gerar</button>
+          </div>
+          <div id="console-saida" class="bloco-console" style="border:none; border-radius:0;">
+            <p class="bloco-console__linha" style="opacity:0.5;">clique em "Executar" ou digite um número e clique em "Gerar"</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="modulo-conclusao" style="padding: var(--espaco-2) 0;">
+      <button id="botao-concluir" data-modulo="modulo-04-loops" class="botao botao--secundario">Marcar como concluído</button>
+    </div>
+
+    <div class="modulo-rodape-nav">
+      <a href="../modulo-03-condicionais/index.html" class="botao botao--secundario">← Anterior: Condicionais</a>
+      <span class="botao botao--secundario" style="opacity:0.5; cursor:default;">Próximo módulo (em breve) →</span>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 1rem; width:100%;">
+      <span>Criado por Gustavo de Oliveira</span>
+      <div class="footer__links">
+        <a href="https://github.com/gustavodeoliveiradev" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/lgustavodeoliveira/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:gustavodeoliveira.dev@gmail.com">E-mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/tema.js"></script>
+  <script src="../../assets/js/progresso.js"></script>
+  <script src="../../assets/js/navegacao.js"></script>
+  <script src="../../assets/js/concluir-modulo.js"></script>
+  <script src="../../assets/js/console-simulado.js"></script>
+  <script src="modulo-04.js"></script>
+</body>
+</html>
